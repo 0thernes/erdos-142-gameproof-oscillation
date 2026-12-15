@@ -17,6 +17,14 @@
 - **Independent Exact-Rational Python Oracle**: `verify_gameproof_oscillation.py` PASS (14,625 exact checks in 0.08s, zero floats).
 - **AMS-LaTeX White Paper**: [`paper/GameProofSpec_Oscillation_Erdos142.pdf`](./paper/GameProofSpec_Oscillation_Erdos142.pdf) (5 pages, 0 Tectonic warnings) + tested clean arXiv bundle [`paper/arxiv_GameProofSpec_Oscillation_Erdos142.tar.gz`](./paper/arxiv_GameProofSpec_Oscillation_Erdos142.tar.gz).
 
+
+## Persistent Identifiers & Live CI
+- **Zenodo DOI (`v1.0.0`):** [`10.5281/zenodo.25240338`](https://doi.org/10.5281/zenodo.25240338) (Concept DOI: [`10.5281/zenodo.25240337`](https://doi.org/10.5281/zenodo.25240337))
+- **ORCID Synced:** [`0009-0006-8168-9648`](https://orcid.org/0009-0006-8168-9648) (auto-synced via DataCite)
+- **GitHub Release (`v1.0.0`):** [`releases/tag/v1.0.0`](https://github.com/0thernes/erdos-142-gameproof-oscillation/releases/tag/v1.0.0)
+- **Live Ubuntu CI Run:** [`actions/runs/49482686587`](https://github.com/0thernes/erdos-142-gameproof-oscillation/actions/runs/49482686587) (PASS)
+- **Software Heritage:** Queued (pending anonymous API cooldown; public origin `https://github.com/0thernes/erdos-142-gameproof-oscillation`)
+
 ## Quickstart
 ```powershell
 lake build
