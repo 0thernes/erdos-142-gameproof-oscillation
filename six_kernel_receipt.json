@@ -1,0 +1,176 @@
+{
+  "project": "03_Erdos142_GameProof_Spec_Oscillation_Lean4",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "theorems_count": 12,
+  "theorems": [
+    "Solution.proof_naive_existential_spec_vacuous",
+    "Solution.proof_finite_table_lookup_exploit",
+    "Solution.proof_allExprsLe_complete",
+    "Solution.proof_bounded_syntax_defeats_infinite_family",
+    "Solution.proof_classical_asymptotics_tiny_size",
+    "Solution.proof_discrete_dim_resonance_exact_zero",
+    "Solution.proof_discrete_dim_antiresonance_exact_quarter_inv",
+    "Solution.proof_fixed_radix_literal_asymptotic_impossible",
+    "Solution.proof_fixed_radix_log_asymptotic_succeeds",
+    "AdversarialTests.adv_cantor_not_asymp_to_const_one",
+    "AdversarialTests.adv_antiresonance_d1_asymmetry",
+    "AdversarialTests.adv_bounded_syntax_defeats_constants"
+  ],
+  "static_hygiene": {
+    "files_scanned": 8,
+    "findings": 0,
+    "status": "PASS"
+  },
+  "kernel_1_lean": {
+    "exit": 0,
+    "warning_as_error": true,
+    "lake_build_s": 3.03,
+    "verify_axioms_s": 0.82,
+    "declarations_audited": 18,
+    "axioms": {
+      "Solution.proof_naive_existential_spec_vacuous": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Solution.proof_finite_table_lookup_exploit": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Solution.proof_allExprsLe_complete": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Solution.proof_bounded_syntax_defeats_infinite_family": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Solution.proof_classical_asymptotics_tiny_size": [],
+      "Solution.proof_discrete_dim_resonance_exact_zero": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Solution.proof_discrete_dim_antiresonance_exact_quarter_inv": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Solution.proof_fixed_radix_literal_asymptotic_impossible": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Solution.proof_fixed_radix_log_asymptotic_succeeds": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "AdversarialTests.adv_floorLog_ternary_boundary": [],
+      "AdversarialTests.adv_cantor_jump_concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "AdversarialTests.adv_const_one_smooth_adjacent": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "AdversarialTests.adv_cantor_not_asymp_to_const_one": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "AdversarialTests.adv_antiresonance_d1_asymmetry": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "AdversarialTests.adv_resonance_d3_exact_zero": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "AdversarialTests.adv_allExprsLe_nonempty_concrete": [
+        "propext",
+        "Quot.sound"
+      ],
+      "AdversarialTests.adv_distinct_constants_family": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "AdversarialTests.adv_bounded_syntax_defeats_constants": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "kernel_2_leanchecker": {
+    "Challenge": {
+      "exit": 0,
+      "time_s": 1.01
+    },
+    "Solution": {
+      "exit": 0,
+      "time_s": 0.86
+    },
+    "AdversarialTests": {
+      "exit": 0,
+      "time_s": 1.11
+    }
+  },
+  "kernel_3_leanchecker_paranoid": {
+    "Challenge": {
+      "exit": 0,
+      "time_s": 0.94
+    },
+    "Solution": {
+      "exit": 0,
+      "time_s": 0.91
+    },
+    "AdversarialTests": {
+      "exit": 0,
+      "time_s": 1.39
+    }
+  },
+  "leanexport": {
+    "exit": 0,
+    "bytes": 20599447,
+    "targets": 12,
+    "time_s": 2.15
+  },
+  "kernel_4_con_leche": {
+    "exit": 0,
+    "time_s": 0.81,
+    "detail": "con-leche: accepted 4295 declarations (--verified)"
+  },
+  "kernel_5_con_ron": {
+    "exit": 0,
+    "time_s": 0.46,
+    "detail": "con-ron: accepted 4295 declarations (--verified)"
+  },
+  "kernel_6_nanoda": {
+    "exit": 0,
+    "time_s": 1.83,
+    "detail": "Checked 4644 declarations with no typechecker errors, 1 pretty printer errors: [ |     \"Unable to print axioms\", | ]"
+  },
+  "negative_tamper_tests": {
+    "false_theorem_lean_rejected": {
+      "exit": 1,
+      "time_s": 0.75,
+      "status": "PASS_REJECTED"
+    },
+    "custom_axiom_nanoda_rejected": {
+      "exit": 1,
+      "time_s": 0.02,
+      "detail": "Error: export file declares unpermitted axiom \"bogus_tamper_axiom\" |  | run with `-h` or `--help` for help",
+      "status": "PASS_REJECTED"
+    }
+  },
+  "overall_status": "ALL_KERNELS_AND_NEGATIVE_TAMPERS_PASSED"
+}

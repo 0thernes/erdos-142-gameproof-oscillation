@@ -1,0 +1,363 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage{booktabs,array,placeins}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[obeyspaces,spaces]{url}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+
+\allowdisplaybreaks
+\emergencystretch=1.5em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+
+\title[Game-Proof Specifications and Oscillation Dichotomy for Erd\H{o}s \#142]{%
+  Game-Proof Specification Theory, Bounded-Syntax Anti-Exploit Bounds, and the
+  Discrete-Dimension / Fixed-Radix Oscillation Dichotomy for Erd\H{o}s Problem \#142}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\email{0\_0@0thernes.art}
+\urladdr{https://orcid.org/0009-0006-8168-9648}
+
+\date{December 15, 2026}
+
+\subjclass[2020]{Primary 68V15, 11B25; Secondary 03B35, 26A12, 41A60}
+\keywords{Erd\H{o}s Problem \#142, formal specification gaming, bounded-complexity grammar,
+  Behrend discrete-dimension oscillation, fixed-radix embedding, Lean 4 formal verification}
+
+\begin{document}
+
+\begin{abstract}
+Formalizing open asymptotic conjectures such as Erd\H{o}s Problem \#142 (``prove an asymptotic
+formula for $r_k(N)$'', which remains open) exposes two fundamental pitfalls in formal
+verification benchmarks: \emph{specification gaming} (vacuous witnesses and memorized lookup
+tables) and \emph{asymptotic over-specification} (demanding literal equivalence $a(N) \sim g(N)$
+when discrete combinatorial structure induces persistent multiplicative oscillation).
+
+We establish a complete, machine-checked theory addressing both phenomena. First, we prove
+that unguarded existential specifications $\exists f,\, r \sim f$ are trivially vacuous---even
+when syntactic identity $f(N) = r(N)$ is forbidden at every $N$---and that finite lookup
+tables defeat arbitrary finite-horizon prefix checks while preserving asymptotic equivalence to
+any fallback. To repair specification integrity, we introduce a concrete elementary
+\texttt{ExpLogExpr} grammar with size measure $\mathrm{exprSize}$, build a constructive
+complete enumerator \texttt{allExprsLe}, and prove by finite pigeonhole that \emph{no} fixed
+complexity budget $B$ under \emph{any} semantic evaluator can fit an infinite pairwise
+asymptotically distinct family, while every classical Erd\H{o}s \#142 template (Linear $=1$,
+Roth $=5$, Behrend $=11$, Kelley--Meka $=23$) fits strictly inside $B = 25$.
+
+Second, we prove a sharp \emph{oscillation dichotomy} separating two regimes frequently
+conflated in folklore discussions of $r_3(N)$: (A) for free-base Behrend optimization
+$L_{\alpha,\beta}(x) = \inf_{d \ge 1}(\alpha d + \beta x/d)$, integer resonances
+$x_d = (\alpha/\beta)d^2$ achieve exact excess $0$, while half-integer antiresonances
+$x_{d+1/2} = (\alpha/\beta)(d+\tfrac{1}{2})^2$ incur exact global minimum excess
+$\frac{\alpha}{4(d+1)} = \Theta(1/\sqrt{\log N})$ uniquely at $m = d+1$ (strictly beating
+$m = d$ and vanishing as $d \to \infty$, refuting the folklore misconception of an $O(1)$
+free-base barrier); (B) by contrast, for \emph{every} fixed-radix $M$-ary embedding
+$E_{M,\lambda}(N) = \lambda^{\lfloor\log_M N\rfloor}$ ($M \ge 2$, $0 < \lambda \neq 1$), a
+permanent single-step jump $\lambda$ at $M^{k+1}-1 \to M^{k+1}$ makes literal equivalence
+$E_{M,\lambda} \sim g$ provably \emph{impossible} against every positive smooth-adjacent
+function ($g(N+1) \sim g(N)$), whereas log-asymptotic equivalence succeeds cleanly
+($1/\lfloor\log_M N\rfloor \to 0$). All 9 main theorems and 9 adversarial/non-vacuity tests
+are formalized in zero-Mathlib Lean 4.35.0 (8 modules, zero \texttt{sorry}, zero custom axioms)
+and pass six independent Lean kernels plus live negative tamper tests and an exact-rational
+Python oracle.
+\end{abstract}
+
+\maketitle
+
+\noindent\textbf{Status.} Preprint (not peer reviewed). Erd\H{o}s Problem \#142 remains open.
+Repository and verification artifacts: \url{https://github.com/0thernes}.
+
+\section{Introduction}
+
+As formal theorem-proving benchmarks expand to open problems in additive combinatorics---such
+as Google DeepMind's \texttt{formal-conjectures} suite~\cite{FormalConjectures} containing
+Erd\H{o}s Problem \#142~\cite{ErdosProblems142}---a severe methodological hazard has emerged.
+An open problem that asks ``prove an asymptotic formula for $r_k(N)$'' cannot simply be
+stated as $\exists f : \N \to \R,\; r_k \sim f$, because $f := r_k$ proves it in one line!
+Even naively disallowing $f = r_k$, or demanding numerical agreement on a finite test window
+$N < M$ (akin to soft-max or piecewise-memorized benchmark exploits), leaves the specification
+completely gameable.
+
+Simultaneously, a deeper mathematical question confronts any faithful formalization of
+Erd\H{o}s \#142: should a non-gameable specification demand \emph{literal} sharp asymptotic
+equivalence $r_k(N) \sim g(N)$, or \emph{log-asymptotic} equivalence
+$\log r_k(N) \sim \log g(N)$? Folklore discussions often assert that discrete dimension
+optimization in Behrend's construction prevents sharp asymptotics, conflating free-base
+Behrend optimization with fixed-radix $M$-ary embeddings (such as Cantor/Stanley base-3
+constructions).
+
+We resolve both specification integrity and the oscillation question with nine self-contained,
+machine-checked theorems over Cauchy-complete $\R$ in zero-Mathlib Lean 4.35.0.
+
+\section{Game-Proof Specification Theory and Bounded-Syntax Anti-Exploit Bounds}
+
+\begin{definition}[Asymptotic Equivalence]
+For sequences $a, b : \N \to \R$, we write $a \sim b$ (formalized as
+\nolinkurl{AsymptoticEq a b}) if for every rational $\varepsilon > 0$ there exists $N_0 \in \N$
+such that $|a(N) - b(N)| \le \varepsilon\, b(N)$ for all $N \ge N_0$.
+\end{definition}
+
+\begin{theorem}[Vacuity of Unguarded Existentials, \texttt{naive\_existential\_spec\_vacuous}]\label{thm:vac}
+\leavevmode
+\begin{enumerate}
+  \item For every nonnegative sequence $r : \N \to \R$, $\exists f,\; r \sim f$ holds trivially
+    via $f := r$.
+  \item Even forbidding literal equality at \emph{every} index ($\forall N,\; f(N) \neq r(N)$),
+    for every strictly positive sequence $r : \N \to \R$, the explicit perturbation
+    $f(N) := \bigl(1 + \frac{1}{N+1}\bigr)r(N)$ satisfies both $\forall N,\; f(N) \neq r(N)$
+    and $r \sim f$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Finite Lookup-Table Exploit, \texttt{finite\_table\_lookup\_exploit}]\label{thm:tbl}
+For every finite benchmark horizon $M \in \N$, every target $r : \N \to \R$, and every
+nonnegative fallback $b : \N \to \R$, the finite-table function
+$\mathrm{tableLookup}(\mathrm{tbl}, b)(N)$ with $\mathrm{tbl} = [r(0),\dots,r(M-1)]$ matches
+$r(N)$ identically for all $N < M$ while satisfying $\mathrm{tableLookup}(\mathrm{tbl}, b) \sim b$.
+\end{theorem}
+
+\subsection{Bounded-Complexity Elementary Grammar \texttt{ExpLogExpr}}
+To prevent both tautological definitions and unbounded lookup tables while accommodating all
+genuine analytic formulas, we restrict witnesses to an explicit inductive grammar
+$\texttt{ExpLogExpr}$ generated by integer constants $\mathrm{const}(z)$, the variable
+$\mathrm{var}$ (representing $N$), binary operations $\{+,-,\times,\div\}$, and unary
+transcendentals $\{\log,\exp,\sqrt{\cdot}\}$, with syntactic complexity
+\begin{align*}
+  \mathrm{exprSize}(\mathrm{var}) &= 1, &
+  \mathrm{exprSize}(\mathrm{const}(z)) &= 1 + |z|, \\
+  \mathrm{exprSize}(u(a)) &= 1 + \mathrm{exprSize}(a), &
+  \mathrm{exprSize}(b(a,c)) &= 1 + \mathrm{exprSize}(a) + \mathrm{exprSize}(c).
+\end{align*}
+
+\begin{theorem}[Constructive Enumeration \& Anti-Exploit Pigeonhole]\label{thm:pigeon}
+There exists a constructive finite enumerator $\mathrm{allExprsLe} : \N \to \mathrm{List}\;\mathrm{ExpLogExpr}$
+such that:
+\begin{enumerate}
+  \item \emph{Completeness (\texttt{allExprsLe\_complete}):} For every budget $B \in \N$ and
+    every $e : \mathrm{ExpLogExpr}$ with $\mathrm{exprSize}(e) \le B$, $e \in \mathrm{allExprsLe}(B)$.
+  \item \emph{Universal Anti-Exploit Theorem (\texttt{bounded\_syntax\_defeats\_infinite\_family}):}
+    For \emph{any} semantic evaluator $\mathrm{eval} : \mathrm{ExpLogExpr} \to (\N \to \R)$,
+    \emph{any} complexity budget $B \in \N$, and \emph{any} infinite family
+    $F : \N \to (\N \to \R)$ of pairwise asymptotically incompatible sequences
+    ($F_i \sim g \wedge F_j \sim g \implies i = j$), there exists
+    $m \le |\mathrm{allExprsLe}(B)|$ such that no expression $e$ with $\mathrm{exprSize}(e) \le B$
+    satisfies $F_m \sim \mathrm{eval}(e)$.
+  \item \emph{Classical Coverage (\texttt{classical\_asymptotics\_tiny\_size}):} Genuine
+    asymptotic templates for Erd\H{o}s \#142 all have tiny size inside $B = 25$:
+    $\mathrm{exprSize}(\text{Linear}) = 1$, $\mathrm{exprSize}(\text{Roth}) = 5$,
+    $\mathrm{exprSize}(\text{Behrend}) = 11$, and $\mathrm{exprSize}(\text{Kelley--Meka}) = 23$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}[Proof idea]
+Completeness follows by structural induction on $B$ using $\mathrm{exprSize}(a) \ge 1$ so
+every immediate subexpression of a size-$\le B$ expression has size $\le B-1$. If every
+$m \le |\mathrm{allExprsLe}(B)|$ admitted a size-$\le B$ witness $e_m$, the constructive
+list pigeonhole principle (\texttt{list\_pigeonhole}) yields $i < j$ with $e_i = e_j$,
+contradicting pairwise asymptotic incompatibility of $F$.
+\end{proof}
+
+\section{The Discrete-Dimension / Fixed-Radix Oscillation Dichotomy}
+
+\subsection{Part A: Free-Base Discrete-Dimension Behrend Optimization}
+In free-base Behrend constructions, optimizing the integer lattice dimension $d \in \N_{\ge 1}$
+for logarithmic scale $x = \log N$ minimizes the discrete log-density loss
+\begin{equation}\label{eq:loss}
+  L_{\alpha,\beta}(x; m) \;=\; \alpha m + \frac{\beta x}{m}
+  \qquad (\alpha > 0,\;\beta > 0,\; m \in \N_{\ge 1}),
+\end{equation}
+whose smooth real-dimension envelope is $2\sqrt{\alpha\beta x}$.
+
+\begin{theorem}[Integer Resonance and Half-Integer Antiresonance]\label{thm:behrend}
+Fix rational parameters $\alpha > 0, \beta > 0$ and any integer $d \ge 1$.
+\begin{enumerate}
+  \item \emph{Exact Resonance (\texttt{discrete\_dim\_resonance\_exact\_zero}):} At
+    $x_d = \frac{\alpha}{\beta} d^2$ (smooth value $2\alpha d$), every integer $m \ge 1$
+    satisfies
+    \[
+      L_{\alpha,\beta}(x_d; m) - 2\alpha d \;=\; \frac{\alpha(m-d)^2}{m} \;\ge\; 0,
+    \]
+    with exact zero excess uniquely at $m = d$.
+  \item \emph{Exact Antiresonance (\texttt{discrete\_dim\_antiresonance\_exact\_quarter\_inv}):}
+    At the half-integer midpoint $x_{d+1/2} = \frac{\alpha}{\beta}\bigl(d + \tfrac{1}{2}\bigr)^2$
+    (smooth value $\alpha(2d+1)$), every integer $m \ge 1$ satisfies
+    \begin{equation}\label{eq:antires}
+      L_{\alpha,\beta}(x_{d+1/2}; m) - \alpha(2d+1)
+      \;=\; \frac{\alpha(2m - 2d - 1)^2}{4m}
+      \;\ge\; \frac{\alpha}{4(d+1)} \;>\; 0,
+    \end{equation}
+    with exact global minimum $\frac{\alpha}{4(d+1)}$ uniquely attained at $m = d + 1$
+    (strictly beating $m = d$, whose excess is $\frac{\alpha}{4d}$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Expanding the numerator gives
+$4m\bigl(\alpha m + \alpha(d+\tfrac{1}{2})^2/m - \alpha(2d+1)\bigr) = \alpha(2m-2d-1)^2$.
+To prove minimality at $m = d+1$, it suffices to establish the exact integer inequality
+$m \le (d+1)(2m-2d-1)^2$ for all $m \ge 1$:
+\begin{itemize}
+  \item If $m \le d+1$, then $2m-2d-1$ is a nonzero odd integer, so $(2m-2d-1)^2 \ge 1$ and
+    $m \le d+1 \le (d+1)(2m-2d-1)^2$.
+  \item If $m \ge d+2$, write $m = d+1+k$ ($k \ge 1$); then $2m-2d-1 = 2k+1$ and
+    $(d+1)(2k+1)^2 - (d+1+k) = 4(d+1)k^2 + (4d+3)k > 0$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{remark}[Refuting the Folklore $O(1)$ Free-Base Barrier]
+Theorem~\ref{thm:behrend} shows that discrete dimension $d \in \N$ alone produces a strictly
+positive yet \emph{vanishing} multiplicative discrepancy
+$\exp\bigl(\frac{\alpha}{4(d+1)}\bigr) = 1 + \Theta\bigl(\frac{1}{\sqrt{\log N}}\bigr) \to 1$.
+Thus, free-base Behrend dimension quantization does \emph{not} obstruct literal sharp
+asymptotics $a(N) \sim g(N)$!
+\end{remark}
+
+\subsection{Part B: Fixed-Radix \texorpdfstring{$M$}{M}-ary Embeddings and Permanent Oscillation}
+By stark contrast, fixed-radix recursive embeddings (such as Cantor/Stanley base-3 sets where
+$E_{3,2}(N) = 2^{\lfloor\log_3 N\rfloor}$) suffer a permanent $O(1)$ jump across every power
+threshold $M^{k+1}-1 \to M^{k+1}$. Define the exact discrete floor logarithm
+$\mathrm{floorLog}(M, N) = \lfloor\log_M N\rfloor$ satisfying
+$M^{\mathrm{floorLog}(M,N)} \le N < M^{\mathrm{floorLog}(M,N)+1}$ for all $M \ge 2, N \ge 1$,
+and let $E_{M,\lambda}(N) = \lambda^{\mathrm{floorLog}(M,N)}$. Call a function $g : \N \to \R$
+\emph{smooth-adjacent} (\texttt{SmoothAdjacentRatio}) if $g(N+1) \sim g(N)$ (satisfied by every
+Behrend, Rankin, Kelley--Meka, or regularly varying formula).
+
+\begin{theorem}[Fixed-Radix Impossibility vs.\ Log-Asymptotic Recovery]\label{thm:radix}
+Let $M \ge 2$ and let $\lambda \in \Q$ satisfy $\lambda > 0$ and $\lambda \neq 1$.
+\begin{enumerate}
+  \item \emph{Literal Sharp Asymptotic Impossibility (\texttt{fixed\_radix\_literal\_asymptotic\_impossible}):}
+    For every $k \in \N$, $E_{M,\lambda}(M^{k+1}) = \lambda \cdot E_{M,\lambda}(M^{k+1}-1)$.
+    Consequently, \textbf{no} strictly positive smooth-adjacent function $g : \N \to \R$ can
+    satisfy literal $E_{M,\lambda} \sim g$.
+  \item \emph{Log-Asymptotic Recovery (\texttt{fixed\_radix\_log\_asymptotic\_succeeds}):}
+    For every rational $\varepsilon > 0$, there exists $N_0 = M^{\lceil 1/\varepsilon\rceil + 1}$
+    such that for all $N \ge N_0$, $k = \mathrm{floorLog}(M,N) \ge 1$ and
+    $(k+1) - k \le \varepsilon k$, i.e.\ $\mathrm{floorLog}(M,N) \sim \log_M N$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof outline]
+For (1), set $\delta = |\lambda - 1| > 0$ and $\varepsilon = \frac{\delta}{4(\lambda+2)} \in (0,1]$.
+Assuming $E_{M,\lambda} \sim g$ and $g(N+1) \sim g(N)$, take $k = \max(N_1,N_2)+1$ and
+$N_k = M^{k+1}-1 \ge \max(N_1,N_2)$. Using $g(N_k+1) \le (1+\varepsilon)g(N_k) \le 2g(N_k)$
+and the identity
+\[
+  (\lambda - 1)g(N_k) \;=\; \bigl(\lambda g(N_k) - E_{M,\lambda}(N_k+1)\bigr)
+    + \bigl(E_{M,\lambda}(N_k+1) - g(N_k+1)\bigr)
+    + \bigl(g(N_k+1) - g(N_k)\bigr)
+\]
+gives $\delta\,g(N_k) \le (\lambda+3)\varepsilon\,g(N_k) < \delta\,g(N_k)$, contradicting
+$g(N_k) > 0$. Part (2) follows directly from the Archimedean property of $\Q$ and
+monotonicity of $M^k$.
+\end{proof}
+
+\section{Exact-Rational Verification and Six-Kernel Lean 4.35.0 Audit}
+
+Table~\ref{tab:samples} displays exact-rational antiresonance samples verified by the script
+\nolinkurl{verify_gameproof_oscillation.py} (zero floating-point operations: $7{,}200$ resonance
+pairs, $7{,}200$ antiresonance pairs across 4 rational $(\alpha,\beta)$ tuples, $225$
+fixed-radix jump checks across $M \in \{2,3,5,7,10\}$, and exhaustive \texttt{floorLog} checks
+on $N \in [1,500]$). Table~\ref{tab:t3kernels} summarizes the six-kernel Lean 4.35.0 audit
+(8 zero-Mathlib modules, 18 audited declarations, 0 forbidden tokens, 0 errors, and 2/2 live
+negative tamper rejections).
+
+\begin{table}[htbp]
+\centering
+\caption{Exact-rational Behrend antiresonance excess ($\alpha=\beta=1$) showing $m=d+1$
+  strictly outperforms $m=d$ while vanishing as $\frac{1}{4(d+1)} \to 0$.}
+\label{tab:samples}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Dimension $d$ & $x_{d+1/2}$ & Excess at $m=d+1$ & Excess at $m=d$ & Ratio $\frac{\text{excess}(d)}{\text{excess}(d+1)}$ \\
+\midrule
+1  & $9/4$    & $1/8$  & $1/4$  & $2$     \\
+2  & $25/4$   & $1/12$ & $1/8$  & $3/2$   \\
+5  & $121/4$  & $1/24$ & $1/20$ & $6/5$   \\
+10 & $441/4$  & $1/44$ & $1/40$ & $11/10$ \\
+20 & $1681/4$ & $1/84$ & $1/80$ & $21/20$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Six-kernel audit and verification boundary for the game-proof specification and
+  oscillation dichotomy formalization (\nolinkurl{03_Erdos142_GameProof_Spec_Oscillation_Lean4}).}
+\label{tab:t3kernels}
+\small
+\begin{tabular}{@{}llrl@{}}
+\toprule
+Verification Layer & Tool / Check & Time (s) & Outcome / Evidence \\
+\midrule
+Static Hygiene & Forbidden-token scan & $<0.1$ & PASS (8 files, 0 findings) \\
+Kernel 1 & \texttt{lean -DwarningAsError=true} & 0.82 & PASS (18 decls, std axioms only) \\
+Kernel 2 & \texttt{leanchecker} (Chall./Sol./Adv.) & 2.98 & PASS (1.01 / 0.86 / 1.11 s) \\
+Kernel 3 & \texttt{leanchecker-paranoid} (all 3) & 3.24 & PASS (0.94 / 0.91 / 1.39 s) \\
+Kernel 4 & \texttt{con-leche --verified} (20.6 MB) & 0.81 & PASS (4,295 decls accepted) \\
+Kernel 5 & \texttt{con-ron --verified} (20.6 MB) & 0.46 & PASS (4,295 decls accepted) \\
+Kernel 6 & \texttt{nanoda\_bin} (strict axioms) & 1.83 & PASS (4,644 decls, 0 errors) \\
+Tamper Tests 1--2 & False thm (\texttt{lean}) + axiom (\texttt{nanoda}) & 0.77 & PASS\_REJECTED (both exit 1) \\
+Exact Oracle & \texttt{verify\_gameproof\_oscillation.py} & 0.08 & PASS (14,625 exact checks) \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\section{Design Prescription, Limitations, and AI Disclosure}
+
+\begin{itemize}
+  \item \textbf{Game-proof specification prescription for Erd\H{o}s \#142.} Combine a bounded
+    elementary syntax witness $e : \mathrm{ExpLogExpr}$ ($\mathrm{exprSize}(e) \le B$, e.g.\
+    $B = 50$ or $100$) with a \emph{log-asymptotic} equivalence predicate
+    $\log r_k(N) \sim \log(\mathrm{eval}(e)(N))$ (or explicit two-sided sub-multiplicative
+    envelopes) whenever discrete radix effects cannot be ruled out a priori.
+  \item \textbf{Limitations.} Whether the true function $r_3(N)$ itself exhibits $O(1)$
+    multiplicative oscillation remains an open problem of additive combinatorics; our
+    Theorems~\ref{thm:behrend} and~\ref{thm:radix} characterize the exact oscillation behavior
+    of the two canonical constructive regimes (free-base Behrend vs.\ fixed-radix embeddings)
+    without settling Erd\H{o}s Problem \#142.
+  \item \textbf{AI-assistance disclosure.} AI tools assisted with Lean 4 formalization,
+    verification scripts, and LaTeX typesetting under the author's supervision; all formal
+    theorems are independently checked by six Lean 4.35.0 kernels and zero-float rational
+    arithmetic.
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{Behrend1946}
+F.~A. Behrend, \emph{On sets of integers which contain no three terms in arithmetical
+  progression}, Proc. Nat. Acad. Sci. U.S.A. \textbf{32} (1946), 331--332.
+
+\bibitem{ErdosProblems142}
+T.~F. Bloom, \emph{Erd\H{o}s Problem \#142}, Erd\H{o}s Problems database,
+  \url{https://www.erdosproblems.com/142}.
+
+\bibitem{FormalConjectures}
+Google DeepMind, \emph{Formal Conjectures} (\nolinkurl{ErdosProblems/142.lean}), GitHub
+  repository, \url{https://github.com/google-deepmind/formal-conjectures}.
+
+\bibitem{KelleyMeka2023}
+Z.~Kelley and R.~Meka, \emph{Strong bounds for 3-progressions}, Proc. 64th IEEE FOCS (2023),
+  933--973; arXiv:\nolinkurl{2302.05537}.
+
+\bibitem{Roth1953}
+K.~F. Roth, \emph{On certain sets of integers}, J. London Math. Soc. \textbf{28} (1953),
+  104--109.
+\end{thebibliography}
+
+\end{document}

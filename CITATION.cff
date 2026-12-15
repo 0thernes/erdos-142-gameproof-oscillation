@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this formalization, verifier, or preprint, please cite it using these metadata."
+title: "Game-Proof Specification Theory, Bounded-Syntax Anti-Exploit Bounds, and the Discrete-Dimension / Fixed-Radix Oscillation Dichotomy for Erdos Problem #142"
+abstract: "Zero-Mathlib Lean 4.35.0 six-kernel verified theory of asymptotic specification exploits, bounded-syntax ExpLogExpr pigeonhole anti-exploit bounds, free-base Behrend Theta(1/d) antiresonance excess, and fixed-radix permanent oscillation impossibility."
+type: software
+authors:
+  - family-names: "Donahue"
+    given-names: "Alexander Stephen"
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    affiliation: "Independent Researcher, Spokane, Washington, USA"
+    email: "0_0@0thernes.art"
+version: "1.0.0"
+date-released: "2026-12-15"
+license:
+  - "Apache-2.0"
+  - "CC-BY-4.0"
+repository-code: "https://github.com/0thernes/erdos-142-gameproof-oscillation"
+keywords:
+  - "Erdos Problem 142"
+  - "formal specification gaming"
+  - "ExpLogExpr"
+  - "Behrend oscillation"
+  - "fixed-radix embedding"
+  - "Lean 4"

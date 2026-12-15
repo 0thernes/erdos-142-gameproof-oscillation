@@ -1,0 +1,125 @@
+{
+  "project": "03_Erdos142_GameProof_Spec_Oscillation_Lean4",
+  "arithmetic": "exact_python_int_and_fractions_Fraction_zero_floats",
+  "status": "ALL_EXACT_CHECKS_PASSED",
+  "elapsed_s": 0.081,
+  "classical_ast_sizes": {
+    "linear": 1,
+    "roth": 5,
+    "behrend": 11,
+    "kelley_meka": 23
+  },
+  "grammar_enumeration_counts": {
+    "1": {
+      "list_len": 4,
+      "unique_exprs": 4
+    },
+    "2": {
+      "list_len": 85,
+      "unique_exprs": 82
+    },
+    "3": {
+      "list_len": 29247,
+      "unique_exprs": 27150
+    }
+  },
+  "free_base_behrend_checks": {
+    "param_pairs_tested": 4,
+    "d_range": "1..30",
+    "m_range": "1..60",
+    "resonance_pair_checks": 7200,
+    "antiresonance_pair_checks": 7200,
+    "samples_alpha1_beta1": [
+      {
+        "d": 1,
+        "x_half": "9/4",
+        "min_excess_at_d_plus_1": "1/8",
+        "excess_at_d": "1/4",
+        "ratio_d_over_d1": "2"
+      },
+      {
+        "d": 2,
+        "x_half": "25/4",
+        "min_excess_at_d_plus_1": "1/12",
+        "excess_at_d": "1/8",
+        "ratio_d_over_d1": "3/2"
+      },
+      {
+        "d": 5,
+        "x_half": "121/4",
+        "min_excess_at_d_plus_1": "1/24",
+        "excess_at_d": "1/20",
+        "ratio_d_over_d1": "6/5"
+      },
+      {
+        "d": 10,
+        "x_half": "441/4",
+        "min_excess_at_d_plus_1": "1/44",
+        "excess_at_d": "1/40",
+        "ratio_d_over_d1": "11/10"
+      },
+      {
+        "d": 20,
+        "x_half": "1681/4",
+        "min_excess_at_d_plus_1": "1/84",
+        "excess_at_d": "1/80",
+        "ratio_d_over_d1": "21/20"
+      }
+    ]
+  },
+  "fixed_radix_oscillation_checks": {
+    "radices": [
+      2,
+      3,
+      5,
+      7,
+      10
+    ],
+    "lambdas": [
+      "2",
+      "3/2",
+      "5/3",
+      "7/4",
+      "1/2"
+    ],
+    "exact_jump_checks": 225,
+    "exhaustive_floorLog_range": "1..500 per radix",
+    "samples": [
+      {
+        "M": 2,
+        "k2_boundary_lo": 7,
+        "k2_boundary_hi": 8,
+        "floorLog_lo": 2,
+        "floorLog_hi": 3
+      },
+      {
+        "M": 3,
+        "k2_boundary_lo": 26,
+        "k2_boundary_hi": 27,
+        "floorLog_lo": 2,
+        "floorLog_hi": 3
+      },
+      {
+        "M": 5,
+        "k2_boundary_lo": 124,
+        "k2_boundary_hi": 125,
+        "floorLog_lo": 2,
+        "floorLog_hi": 3
+      },
+      {
+        "M": 7,
+        "k2_boundary_lo": 342,
+        "k2_boundary_hi": 343,
+        "floorLog_lo": 2,
+        "floorLog_hi": 3
+      },
+      {
+        "M": 10,
+        "k2_boundary_lo": 999,
+        "k2_boundary_hi": 1000,
+        "floorLog_lo": 2,
+        "floorLog_hi": 3
+      }
+    ]
+  }
+}
