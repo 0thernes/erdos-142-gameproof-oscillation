@@ -8,9 +8,13 @@ project:
   description: >-
     Zero-Mathlib Lean 4.35.0 six-kernel verified theory of asymptotic specification exploits, bounded-syntax ExpLogExpr pigeonhole anti-exploit bounds, free-base Behrend Theta(1/d) antiresonance excess, and fixed-radix permanent oscillation impossibility.
   authors:
-    - "Alexander Stephen Donahue"
+    - name: "Alexander Stephen Donahue"
+      github: "0thernes"
+      orcid: "0009-0006-8168-9648"
   responsible_maintainers:
-    - "Alexander Stephen Donahue"
+    - name: "Alexander Stephen Donahue"
+      github: "0thernes"
+      orcid: "0009-0006-8168-9648"
   license: "Apache-2.0"
 
 classification:
@@ -37,17 +41,18 @@ sources:
       Analyzes vacuity and specification gaming hazards in unguarded existential asymptotic specifications.
   - title: "Game-Proof Specification Theory, Bounded-Syntax Anti-Exploit Bounds, and the Discrete-Dimension / Fixed-Radix Oscillation Dichotomy for Erdos Problem #142"
     authors:
-      - "Alexander Stephen Donahue"
-    id: "https://github.com/0thernes/erdos-142-gameproof-oscillation"
+      - name: "Alexander Stephen Donahue"
+        github: "0thernes"
+        orcid: "0009-0006-8168-9648"
+    id: "https://doi.org/10.5281/zenodo.25240338"
     type: "original-proof"
-    relationship: "formalizes"
-    author_endorsement: "not-contacted"
+    relationship: "other"
     note: >-
       Original nine-theorem zero-Mathlib Lean 4.35.0 formalization and exact-rational verification suite.
 
 status:
   scope: >-
-    Zero-Mathlib Lean 4.35.0 six-kernel verified theory of asymptotic specification exploits, bounded-syntax ExpLogExpr pigeonhole anti-exploit bounds, free-base Behrend Theta(1/d) antiresonance excess, and fixed-radix permanent oscillation impossibility. All Lean proofs build cleanly on Lean 4.35.0 with zero Mathlib, zero sorry, zero admit, zero native_decide, and zero custom axioms, audited across six independent Lean 4.35.0 kernels plus two live negative tamper tests. Erdos Problem #142 remains open.
+    Zero-Mathlib Lean 4.35.0 six-kernel verified theory of asymptotic specification exploits, bounded-syntax ExpLogExpr pigeonhole anti-exploit bounds, free-base Behrend Theta(1/d) antiresonance excess, and fixed-radix permanent oscillation impossibility. All compared Solution proofs in PalomarSolution.lean discharge the nine deliberate by sorry theorem placeholders in the isolated zero-project-import PalomarChallenge.lean with zero sorry, zero admit, zero native_decide, and zero custom axioms. Erdos Problem #142 remains open.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -55,48 +60,48 @@ status:
     - "Classical.choice"
     - "Quot.sound"
   main_results:
-    - declaration: "Solution.proof_naive_existential_spec_vacuous"
-      file: "Solution.lean"
+    - declaration: "GameProofSpec.Palomar.naive_existential_spec_vacuous"
+      file: "PalomarSolution.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
-    - declaration: "Solution.proof_finite_table_lookup_exploit"
-      file: "Solution.lean"
+    - declaration: "GameProofSpec.Palomar.finite_table_lookup_exploit"
+      file: "PalomarSolution.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
-    - declaration: "Solution.proof_allExprsLe_complete"
-      file: "Solution.lean"
+    - declaration: "GameProofSpec.Palomar.allExprsLe_complete"
+      file: "PalomarSolution.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
-    - declaration: "Solution.proof_bounded_syntax_defeats_infinite_family"
-      file: "Solution.lean"
+    - declaration: "GameProofSpec.Palomar.bounded_syntax_defeats_infinite_family"
+      file: "PalomarSolution.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
-    - declaration: "Solution.proof_classical_asymptotics_tiny_size"
-      file: "Solution.lean"
+    - declaration: "GameProofSpec.Palomar.classical_asymptotics_tiny_size"
+      file: "PalomarSolution.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
-    - declaration: "Solution.proof_discrete_dim_resonance_exact_zero"
-      file: "Solution.lean"
+    - declaration: "GameProofSpec.Palomar.discrete_dim_resonance_exact_zero"
+      file: "PalomarSolution.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
-    - declaration: "Solution.proof_discrete_dim_antiresonance_exact_quarter_inv"
-      file: "Solution.lean"
+    - declaration: "GameProofSpec.Palomar.discrete_dim_antiresonance_exact_quarter_inv"
+      file: "PalomarSolution.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
-    - declaration: "Solution.proof_fixed_radix_literal_asymptotic_impossible"
-      file: "Solution.lean"
+    - declaration: "GameProofSpec.Palomar.fixed_radix_literal_asymptotic_impossible"
+      file: "PalomarSolution.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
-    - declaration: "Solution.proof_fixed_radix_log_asymptotic_succeeds"
-      file: "Solution.lean"
+    - declaration: "GameProofSpec.Palomar.fixed_radix_log_asymptotic_succeeds"
+      file: "PalomarSolution.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"

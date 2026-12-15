@@ -1,24 +1,21 @@
 {
-  "schema_version": "1.0",
-  "project": "03_Erdos142_GameProof_Spec_Oscillation_Lean4",
-  "toolchain": "leanprover/lean4:v4.35.0",
-  "mathlib_dependency": false,
-  "challenge_module": "Challenge",
-  "solution_module": "Solution",
-  "adversarial_module": "AdversarialTests",
-  "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"],
-  "theorems": [
-    "Solution.proof_naive_existential_spec_vacuous",
-    "Solution.proof_finite_table_lookup_exploit",
-    "Solution.proof_allExprsLe_complete",
-    "Solution.proof_bounded_syntax_defeats_infinite_family",
-    "Solution.proof_classical_asymptotics_tiny_size",
-    "Solution.proof_discrete_dim_resonance_exact_zero",
-    "Solution.proof_discrete_dim_antiresonance_exact_quarter_inv",
-    "Solution.proof_fixed_radix_literal_asymptotic_impossible",
-    "Solution.proof_fixed_radix_log_asymptotic_succeeds",
-    "AdversarialTests.adv_cantor_not_asymp_to_const_one",
-    "AdversarialTests.adv_antiresonance_d1_asymmetry",
-    "AdversarialTests.adv_bounded_syntax_defeats_constants"
+  "challenge_module": "PalomarChallenge",
+  "solution_module": "PalomarSolution",
+  "theorem_names": [
+    "GameProofSpec.Palomar.naive_existential_spec_vacuous",
+    "GameProofSpec.Palomar.finite_table_lookup_exploit",
+    "GameProofSpec.Palomar.allExprsLe_complete",
+    "GameProofSpec.Palomar.bounded_syntax_defeats_infinite_family",
+    "GameProofSpec.Palomar.classical_asymptotics_tiny_size",
+    "GameProofSpec.Palomar.discrete_dim_resonance_exact_zero",
+    "GameProofSpec.Palomar.discrete_dim_antiresonance_exact_quarter_inv",
+    "GameProofSpec.Palomar.fixed_radix_literal_asymptotic_impossible",
+    "GameProofSpec.Palomar.fixed_radix_log_asymptotic_succeeds"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
   ]
 }
