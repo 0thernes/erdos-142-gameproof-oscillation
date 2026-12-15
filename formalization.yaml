@@ -1,127 +1,160 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
-# SPDX-License-Identifier: Apache-2.0
-version: "v0.4"
-release_version: "1.0.0"
-
+version: v0.4
+release_version: 1.0.0
 project:
-  name: "Game-Proof Specification Theory, Bounded-Syntax Anti-Exploit Bounds, and the Discrete-Dimension / Fixed-Radix Oscillation Dichotomy for Erdos Problem #142"
-  description: >-
-    Zero-Mathlib Lean 4.35.0 six-kernel verified theory of asymptotic specification exploits, bounded-syntax ExpLogExpr pigeonhole anti-exploit bounds, free-base Behrend Theta(1/d) antiresonance excess, and fixed-radix permanent oscillation impossibility.
+  name: 'Game-Proof Specification Theory, Bounded-Syntax Anti-Exploit Bounds, and
+    the Discrete-Dimension / Fixed-Radix Oscillation Dichotomy for Erdos Problem #142'
+  description: Zero-Mathlib Lean 4.35.0 six-kernel verified theory of asymptotic specification
+    exploits, bounded-syntax ExpLogExpr pigeonhole anti-exploit bounds, free-base
+    Behrend Theta(1/d) antiresonance excess, and fixed-radix permanent oscillation
+    impossibility.
   authors:
-    - name: "Alexander Stephen Donahue"
-      github: "0thernes"
+  - name: Alexander Stephen Donahue
+    github: 0thernes
   responsible_maintainers:
-    - name: "Alexander Stephen Donahue"
-      github: "0thernes"
-  license: "Apache-2.0"
-  orcid: "0009-0006-8168-9648"
-
+  - name: Alexander Stephen Donahue
+    github: 0thernes
+  license: Apache-2.0
+  orcid: 0009-0006-8168-9648
 classification:
   arxiv:
-    - "cs.LO"
-    - "math.CO"
-    - "math.NT"
+  - cs.LO
+  - math.CO
+  - math.NT
   msc2020:
-    - "68V15"
-    - "11B25"
-    - "03B35"
-    - "26A12"
-    - "41A60"
-
+  - 68V15
+  - 11B25
+  - 03B35
+  - 26A12
+  - 41A60
 sources:
-  - title: "Formal Conjectures (ErdosProblems/142.lean)"
-    authors:
-      - "Google DeepMind"
-    id: "https://github.com/google-deepmind/formal-conjectures"
-    type: "web"
-    relationship: "background"
-    author_endorsement: "not-contacted"
-    note: >-
-      Analyzes vacuity and specification gaming hazards in unguarded existential asymptotic specifications.
-  - title: "Game-Proof Specification Theory, Bounded-Syntax Anti-Exploit Bounds, and the Discrete-Dimension / Fixed-Radix Oscillation Dichotomy for Erdos Problem #142"
-    authors:
-      - name: "Alexander Stephen Donahue"
-        github: "0thernes"
-    id: "https://doi.org/10.5281/zenodo.25240338"
-    type: "original-proof"
-    relationship: "other"
-    note: >-
-      Original nine-theorem zero-Mathlib Lean 4.35.0 formalization and exact-rational verification suite.
-
+- title: Formal Conjectures (ErdosProblems/142.lean)
+  authors:
+  - Google DeepMind
+  id: https://github.com/google-deepmind/formal-conjectures
+  type: web
+  relationship: background
+  author_endorsement: not-contacted
+  note: Analyzes vacuity and specification gaming hazards in unguarded existential
+    asymptotic specifications.
+- title: 'Game-Proof Specification Theory, Bounded-Syntax Anti-Exploit Bounds, and
+    the Discrete-Dimension / Fixed-Radix Oscillation Dichotomy for Erdos Problem #142'
+  authors:
+  - Alexander Stephen Donahue
+  id: https://doi.org/10.5281/zenodo.25240338
+  type: original-proof
+  relationship: other
+  note: Original nine-theorem zero-Mathlib Lean 4.35.0 formalization and exact-rational
+    verification suite.
 status:
-  scope: >-
-    Zero-Mathlib Lean 4.35.0 six-kernel verified theory of asymptotic specification exploits, bounded-syntax ExpLogExpr pigeonhole anti-exploit bounds, free-base Behrend Theta(1/d) antiresonance excess, and fixed-radix permanent oscillation impossibility. All compared Solution proofs in PalomarSolution.lean discharge the nine deliberate by sorry theorem placeholders in the isolated zero-project-import PalomarChallenge.lean with zero sorry, zero admit, zero native_decide, and zero custom axioms. Erdos Problem #142 remains open.
+  scope: 'Zero-Mathlib Lean 4.35.0 six-kernel verified theory of asymptotic specification
+    exploits, bounded-syntax ExpLogExpr pigeonhole anti-exploit bounds, free-base
+    Behrend Theta(1/d) antiresonance excess, and fixed-radix permanent oscillation
+    impossibility. All compared Solution proofs in PalomarSolution.lean discharge
+    the nine deliberate by sorry theorem placeholders in the isolated zero-project-import
+    PalomarChallenge.lean with zero sorry, zero admit, zero native_decide, and zero
+    custom axioms. Erdos Problem #142 remains open.'
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
-    - "propext"
-    - "Classical.choice"
-    - "Quot.sound"
+  - propext
+  - Classical.choice
+  - Quot.sound
   main_results:
-    - declaration: "GameProofSpec.Palomar.naive_existential_spec_vacuous"
-      file: "PalomarSolution.lean"
-      sorry_count: 0
-      axioms: ["propext", "Classical.choice", "Quot.sound"]
-      comparator_config: "comparator.json"
-    - declaration: "GameProofSpec.Palomar.finite_table_lookup_exploit"
-      file: "PalomarSolution.lean"
-      sorry_count: 0
-      axioms: ["propext", "Classical.choice", "Quot.sound"]
-      comparator_config: "comparator.json"
-    - declaration: "GameProofSpec.Palomar.allExprsLe_complete"
-      file: "PalomarSolution.lean"
-      sorry_count: 0
-      axioms: ["propext", "Classical.choice", "Quot.sound"]
-      comparator_config: "comparator.json"
-    - declaration: "GameProofSpec.Palomar.bounded_syntax_defeats_infinite_family"
-      file: "PalomarSolution.lean"
-      sorry_count: 0
-      axioms: ["propext", "Classical.choice", "Quot.sound"]
-      comparator_config: "comparator.json"
-    - declaration: "GameProofSpec.Palomar.classical_asymptotics_tiny_size"
-      file: "PalomarSolution.lean"
-      sorry_count: 0
-      axioms: ["propext", "Classical.choice", "Quot.sound"]
-      comparator_config: "comparator.json"
-    - declaration: "GameProofSpec.Palomar.discrete_dim_resonance_exact_zero"
-      file: "PalomarSolution.lean"
-      sorry_count: 0
-      axioms: ["propext", "Classical.choice", "Quot.sound"]
-      comparator_config: "comparator.json"
-    - declaration: "GameProofSpec.Palomar.discrete_dim_antiresonance_exact_quarter_inv"
-      file: "PalomarSolution.lean"
-      sorry_count: 0
-      axioms: ["propext", "Classical.choice", "Quot.sound"]
-      comparator_config: "comparator.json"
-    - declaration: "GameProofSpec.Palomar.fixed_radix_literal_asymptotic_impossible"
-      file: "PalomarSolution.lean"
-      sorry_count: 0
-      axioms: ["propext", "Classical.choice", "Quot.sound"]
-      comparator_config: "comparator.json"
-    - declaration: "GameProofSpec.Palomar.fixed_radix_log_asymptotic_succeeds"
-      file: "PalomarSolution.lean"
-      sorry_count: 0
-      axioms: ["propext", "Classical.choice", "Quot.sound"]
-      comparator_config: "comparator.json"
-
+  - declaration: GameProofSpec.Palomar.naive_existential_spec_vacuous
+    file: PalomarSolution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: GameProofSpec.Palomar.finite_table_lookup_exploit
+    file: PalomarSolution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: GameProofSpec.Palomar.allExprsLe_complete
+    file: PalomarSolution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: GameProofSpec.Palomar.bounded_syntax_defeats_infinite_family
+    file: PalomarSolution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: GameProofSpec.Palomar.classical_asymptotics_tiny_size
+    file: PalomarSolution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: GameProofSpec.Palomar.discrete_dim_resonance_exact_zero
+    file: PalomarSolution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: GameProofSpec.Palomar.discrete_dim_antiresonance_exact_quarter_inv
+    file: PalomarSolution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: GameProofSpec.Palomar.fixed_radix_literal_asymptotic_impossible
+    file: PalomarSolution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: GameProofSpec.Palomar.fixed_radix_log_asymptotic_succeeds
+    file: PalomarSolution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
 fidelity:
-  divergences: >-
-    Formalizes all 9 theorems completely over Cauchy-complete R in zero-Mathlib Lean 4.35.0. Characterizes specification gaming and the oscillation dichotomy between free-base Behrend optimization and fixed-radix M-ary embeddings; whether the true extremal function r_3(N) oscillates multiplicatively remains open.
-
+  divergences: Formalizes all 9 theorems completely over Cauchy-complete R in zero-Mathlib
+    Lean 4.35.0. Characterizes specification gaming and the oscillation dichotomy
+    between free-base Behrend optimization and fixed-radix M-ary embeddings; whether
+    the true extremal function r_3(N) oscillates multiplicatively remains open.
 automation:
   methods:
-    - method: "manual"
-      prompting_notes: "Alexander Stephen Donahue directed theorem formulation, mathematical strategy, verification criteria, and acceptance auditing."
-    - method: "agent"
-      models:
-        - "Gemini"
-      framework: "Antigravity"
-      tool_setup: "Core Lean 4.35.0 (zero Mathlib, autoImplicit = false), leanchecker, leanchecker-paranoid, leanexport, con-leche --verified, con-ron --verified, nanoda_bin, and zero-float Python fractions.Fraction verifiers."
-      prompting_notes: "Assisted with zero-Mathlib Lean 4.35.0 proof engineering, exact rational verifier authoring, and AMS-LaTeX typesetting under human supervision."
-
+  - method: manual
+    prompting_notes: Alexander Stephen Donahue directed theorem formulation, mathematical
+      strategy, verification criteria, and acceptance auditing.
+  - method: agent
+    models:
+    - Gemini
+    framework: Antigravity
+    tool_setup: Core Lean 4.35.0 (zero Mathlib, autoImplicit = false), leanchecker,
+      leanchecker-paranoid, leanexport, con-leche --verified, con-ron --verified,
+      nanoda_bin, and zero-float Python fractions.Fraction verifiers.
+    prompting_notes: Assisted with zero-Mathlib Lean 4.35.0 proof engineering, exact
+      rational verifier authoring, and AMS-LaTeX typesetting under human supervision.
 review:
-  status: "self-assessed"
+  status: self-assessed
   reviewers:
-    - "Alexander Stephen Donahue"
-  notes: >-
-    Not externally peer reviewed. Machine-checked across six independent Lean 4.35.0 kernels with live negative tamper tests and independent zero-float exact rational Python verification.
+  - Alexander Stephen Donahue
+  notes: Not externally peer reviewed. Machine-checked across six independent Lean
+    4.35.0 kernels with live negative tamper tests and independent zero-float exact
+    rational Python verification.
