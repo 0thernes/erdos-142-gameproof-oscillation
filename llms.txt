@@ -1,14 +1,14 @@
 # Game-Proof Specification Theory, Bounded-Syntax Anti-Exploit Bounds, and the Discrete-Dimension / Fixed-Radix Oscillation Dichotomy for Erdos Problem #142
 
-> Zero-Mathlib Lean 4.35.0 six-kernel verified theory of asymptotic specification exploits, bounded-syntax ExpLogExpr pigeonhole anti-exploit bounds, free-base Behrend Theta(1/d) antiresonance excess, and fixed-radix permanent oscillation impossibility.
+> Zero-Mathlib Lean 4.35.0 formal study of asymptotic specification exploits, bounded-syntax ExpLogExpr pigeonhole anti-exploit bounds, free-base Behrend Theta(1/d) antiresonance excess, and fixed-radix permanent oscillation impossibility.
 
 - Repository: https://github.com/0thernes/erdos-142-gameproof-oscillation
 - Author: Alexander Stephen Donahue (ORCID: 0009-0006-8168-9648, Independent Researcher, Spokane, Washington, USA)
 - Status: Preprint / formal artifact (not peer reviewed). Erdos Problem #142 remains OPEN.
 - Zenodo DOI: https://doi.org/10.5281/zenodo.25240338 (Concept: https://doi.org/10.5281/zenodo.25240337)
-- Live CI: https://github.com/0thernes/erdos-142-gameproof-oscillation/actions/runs/49482686587
+- Verification history https://github.com/0thernes/erdos-142-gameproof-oscillation/actions/workflows/ci.yml
 - Toolchain: leanprover/lean4:v4.35.0 (zero Mathlib)
-- Verification: 6/6 independent Lean kernels + 2/2 live negative tamper tests + zero-float Python verifier (`verify_gameproof_oscillation.py`)
+- Verification covers nine solution declarations and nine adversarial examples. The Palomar challenge includes nine intentional placeholders. The historical external checker receipt and finite Python tests have distinct scopes.
 
 ## Key Files
 - `README.md`: Overview and quickstart

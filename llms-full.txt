@@ -1,14 +1,14 @@
 # Game-Proof Specification Theory, Bounded-Syntax Anti-Exploit Bounds, and the Discrete-Dimension / Fixed-Radix Oscillation Dichotomy for Erdos Problem #142
 
-> Zero-Mathlib Lean 4.35.0 six-kernel verified theory of asymptotic specification exploits, bounded-syntax ExpLogExpr pigeonhole anti-exploit bounds, free-base Behrend Theta(1/d) antiresonance excess, and fixed-radix permanent oscillation impossibility.
+> Zero-Mathlib Lean 4.35.0 formal study of asymptotic specification exploits, bounded-syntax ExpLogExpr pigeonhole anti-exploit bounds, free-base Behrend Theta(1/d) antiresonance excess, and fixed-radix permanent oscillation impossibility.
 
 - Repository: https://github.com/0thernes/erdos-142-gameproof-oscillation
 - Author: Alexander Stephen Donahue (ORCID: 0009-0006-8168-9648, Independent Researcher, Spokane, Washington, USA)
 - Status: Preprint / formal artifact (not peer reviewed). Erdos Problem #142 remains OPEN.
 - Zenodo DOI: https://doi.org/10.5281/zenodo.25240338 (Concept: https://doi.org/10.5281/zenodo.25240337)
-- Live CI: https://github.com/0thernes/erdos-142-gameproof-oscillation/actions/runs/49482686587
+- Verification history https://github.com/0thernes/erdos-142-gameproof-oscillation/actions/workflows/ci.yml
 - Toolchain: leanprover/lean4:v4.35.0 (zero Mathlib)
-- Verification: 6/6 independent Lean kernels + 2/2 live negative tamper tests + zero-float Python verifier (`verify_gameproof_oscillation.py`)
+- Verification covers nine solution declarations and nine adversarial examples. The Palomar challenge includes nine intentional placeholders. The historical external checker receipt and finite Python tests have distinct scopes.
 
 ## Key Files
 - `README.md`: Overview and quickstart
@@ -21,8 +21,6 @@
 - `paper/GameProofSpec_Oscillation_Erdos142.pdf`: Compiled AMS-LaTeX preprint
 - `CHECKSUMS.sha256`: SHA-256 integrity manifest
 
-
----
 ## FILE: README.md
 
 # Game-Proof Specification Theory, Bounded-Syntax Anti-Exploit Bounds, and the Discrete-Dimension / Fixed-Radix Oscillation Dichotomy for Erdos Problem #142
@@ -30,87 +28,96 @@
 **Status:** Preprint / formal artifact (not peer reviewed). **Erdős Problem #142 remains OPEN.**  
 **Author:** Alexander Stephen Donahue · Independent Researcher, Spokane, Washington, USA · ORCID [`0009-0006-8168-9648`](https://orcid.org/0009-0006-8168-9648) · `0_0@0thernes.art` · [`github.com/0thernes`](https://github.com/0thernes)
 
-## Headline Theorems (All 9 Machine-Checked in Zero-Mathlib Lean 4.35.0)
-1. **Unguarded Existential Vacuity (`proof_naive_existential_spec_vacuous`)**: `∃ f, r ~ f` is trivially vacuous (`f := r`), and even forbidding `f N = r N` everywhere is defeated by `(1 + 1/(N+1)) r N`.
-2. **Finite Lookup-Table Exploit (`proof_finite_table_lookup_exploit`)**: Memorized length-$M$ lookup tables match any target identically on `[0, M)` while remaining asymptotically equivalent to any fallback.
-3. **Constructive Grammar Enumeration & Anti-Exploit Pigeonhole (`proof_allExprsLe_complete`, `proof_bounded_syntax_defeats_infinite_family`, `proof_classical_asymptotics_tiny_size`)**: No fixed `ExpLogExpr` size budget $B$ under any evaluator can represent an infinite pairwise asymptotically distinct family, whereas all classical Erdős #142 templates fit strictly inside $B = 25$ (Linear = 1, Roth = 5, Behrend = 11, Kelley–Meka = 23).
-4. **Free-Base Behrend Resonance & Antiresonance (`proof_discrete_dim_resonance_exact_zero`, `proof_discrete_dim_antiresonance_exact_quarter_inv`)**: At $x_d = (\alpha/\beta)d^2$, exact excess is $0$; at $x_{d+1/2} = (\alpha/\beta)(d+1/2)^2$, exact global minimum excess is $\frac{\alpha}{4(d+1)} = \Theta(1/\sqrt{\log N})$ uniquely at $m = d+1$ (strictly beating $m=d$ and vanishing as $d \to \infty$, refuting the folklore $O(1)$ free-base misconception).
-5. **Fixed-Radix Permanent Oscillation Impossibility vs. Log-Asymptotic Recovery (`proof_fixed_radix_literal_asymptotic_impossible`, `proof_fixed_radix_log_asymptotic_succeeds`)**: For every radix $M \ge 2$ and $0 < \lambda \neq 1$, **no** positive smooth-adjacent function $g$ ($g(N+1) \sim g(N)$) can satisfy literal $E_{M,\lambda} \sim g$, while log-asymptotic equivalence succeeds cleanly ($1/\lfloor\log_M N\rfloor \to 0$).
+## What the nine statements establish
 
-## Verification Summary
-- **Lean 4.35.0 (Zero Mathlib)**: 8 modules, 0 warnings, 0 `sorry`, 0 custom axioms (`[propext, Classical.choice, Quot.sound]` only).
-- **6/6 Independent Kernels PASS**: `lean -DwarningAsError=true` (18 decls), `leanchecker`, `leanchecker-paranoid`, `con-leche --verified` (4,295 decls), `con-ron --verified` (4,295 decls), `nanoda_bin` (4,644 decls, 1.83s, 0 errors).
-- **2/2 Live Negative Tamper Tests REJECTED**: false theorem (`lean`, exit 1) + custom axiom (`nanoda_bin`, exit 1).
-- **Independent Exact-Rational Python Oracle**: `verify_gameproof_oscillation.py` PASS (14,625 exact checks in 0.08s, zero floats).
-- **AMS-LaTeX White Paper**: [`paper/GameProofSpec_Oscillation_Erdos142.pdf`](./paper/GameProofSpec_Oscillation_Erdos142.pdf) (5 pages, 0 Tectonic warnings) + tested clean arXiv bundle [`paper/arxiv_GameProofSpec_Oscillation_Erdos142.tar.gz`](./paper/arxiv_GameProofSpec_Oscillation_Erdos142.tar.gz).
+The [claim ledger](CLAIMS.md) maps five topics to the nine [formal statements](Challenge.lean) and their [proofs](Solution.lean). These results concern the specification of asymptotic questions and two model constructions. The asymptotic equivalent of the progression-free extremal function remains unknown here.
 
+1. **Existence alone is weak.** For a nonnegative target one may take the target itself. For a strictly positive target the theorem also supplies an asymptotically equivalent function differing at every input.
+2. **Finite tests can be memorized.** A table reproduces an arbitrary finite prefix while retaining the asymptotics of a nonnegative fallback.
+3. **Bounded syntax has finite capacity.** The enumeration and pigeonhole argument assumes a family whose distinct members cannot share an asymptotic representative. Four example expressions have sizes 1, 5, 11 and 23.
+4. **Discrete dimension has an exact rounding cost.** For positive rational parameters and integer $d\ge1$, the minimum excess is zero at the integer resonance and $\alpha/(4(d+1))$ at the half-integer point. The latter value is attained at $m=d+1$.
+5. **Fixed radix produces persistent jumps.** For integer $M\ge2$ and positive rational $\lambda\ne1$, the count has no positive smooth-adjacent equivalent. The ninth statement bounds the relative floor-log error by showing $1\le\varepsilon k$ eventually for $k=\lfloor\log_M N\rfloor$ and each positive rational $\varepsilon$.
 
-## Persistent Identifiers & Live CI
-- **Zenodo DOI (`v1.0.0`):** [`10.5281/zenodo.25240338`](https://doi.org/10.5281/zenodo.25240338) (Concept DOI: [`10.5281/zenodo.25240337`](https://doi.org/10.5281/zenodo.25240337))
-- **ORCID Synced:** [`0009-0006-8168-9648`](https://orcid.org/0009-0006-8168-9648) (auto-synced via DataCite)
-- **GitHub Release (`v1.0.0`):** [`releases/tag/v1.0.0`](https://github.com/0thernes/erdos-142-gameproof-oscillation/releases/tag/v1.0.0)
-- **Live Ubuntu CI Run:** [`actions/runs/49482686587`](https://github.com/0thernes/erdos-142-gameproof-oscillation/actions/runs/49482686587) (PASS)
-- **Software Heritage:** Queued (pending anonymous API cooldown; public origin `https://github.com/0thernes/erdos-142-gameproof-oscillation`)
+## Verification scope
+
+- [VerifyAxioms.lean](VerifyAxioms.lean) prints dependencies for nine solution declarations and nine [adversarial examples](AdversarialTests.lean). The 18 reports cover those names. The CI command prints the reports without automatically enforcing an axiom allowlist.
+- [PalomarChallenge.lean](PalomarChallenge.lean) contains nine intentional `by sorry` placeholders for the [comparator](comparator.json). The [Palomar solution](PalomarSolution.lean) contains none. The challenge is outside the [default build targets](lakefile.toml).
+- The [historical audit](six_kernel_receipt.txt) records an eight-file scan, six checking modes and two tamper tests. The repository now tracks ten Lean files. The nanoda run reports 4,644 declarations, no typechecking errors and one pretty-printer error while printing axioms. Its export counts are separate from the nine mathematical statements.
+- The [Python verifier](verify_gameproof_oscillation.py) checks finite instances. See the [paper](paper/GameProofSpec_Oscillation_Erdos142.pdf), [source](paper/GameProofSpec_Oscillation_Erdos142.tex) and [limitations](LIMITATIONS.md).
 
 ## Quickstart
-```powershell
+
+Use the pinned Lean 4.35.0 toolchain. These two commands require no helper outside the repository.
+
+~~~sh
 lake build
-python ..\run_six_kernels_titan.py .
-python verify_gameproof_oscillation.py
-```
+lake env lean -DwarningAsError=true VerifyAxioms.lean
+~~~
 
+[Replay instructions](REPLICATION.md) cover the separate Python checks, their generated receipt and the external tools used for the historical audit.
 
----
+## Identifiers and workflow history
+- **Zenodo DOI (`v1.0.0`):** [`10.5281/zenodo.25240338`](https://doi.org/10.5281/zenodo.25240338) (Concept DOI: [`10.5281/zenodo.25240337`](https://doi.org/10.5281/zenodo.25240337))
+
+- **GitHub Release (`v1.0.0`):** [`releases/tag/v1.0.0`](https://github.com/0thernes/erdos-142-gameproof-oscillation/releases/tag/v1.0.0)
+- [Main verification](https://github.com/0thernes/erdos-142-gameproof-oscillation/actions/workflows/ci.yml) · [Palomar preflight](https://github.com/0thernes/erdos-142-gameproof-oscillation/actions/workflows/palomar-preflight.yml)
+
 ## FILE: CLAIMS.md
 
 # CLAIMS.md — Structured Claim Ledger
 
 | ID | Mathematical Claim | Verification Level | Exact Evidence Artifact |
 |---|---|---|---|
-| C1 | Unguarded existential `∃ f, r ~ f` vacuous even forbidding `∀ N, f N = r N` | Lean 4.35.0 Kernel (6 kernels, zero Mathlib) | `Solution.lean` (`proof_naive_existential_spec_vacuous`) |
-| C2 | Length-`M` finite lookup tables defeat prefix benchmarks while preserving fallback asymptotics | Lean 4.35.0 Kernel (6 kernels) | `Solution.lean` (`proof_finite_table_lookup_exploit`) |
-| C3 | Constructive `allExprsLe` completeness, universal bounded-syntax pigeonhole anti-exploit theorem, & classical AST sizes (`1, 5, 11, 23 <= 25`) | Lean 4.35.0 Kernel (6 kernels) + Exact Python Oracle | `Solution.lean` (`proof_allExprsLe_complete`, `proof_bounded_syntax_defeats_infinite_family`, `proof_classical_asymptotics_tiny_size`) |
-| C4 | Free-base Behrend exact resonance (`0`) and half-integer antiresonance (`α/(4(d+1))`, uniquely at `m = d+1`) | Lean 4.35.0 Kernel (6 kernels) + 14,400 exact Python checks | `Solution.lean` (`proof_discrete_dim_resonance_exact_zero`, `proof_discrete_dim_antiresonance_exact_quarter_inv`) |
-| C5 | Fixed-radix `M`-ary literal `~` impossibility against all positive smooth-adjacent `g` + log-asymptotic recovery | Lean 4.35.0 Kernel (6 kernels) + 225 exact Python checks | `Solution.lean` (`proof_fixed_radix_literal_asymptotic_impossible`, `proof_fixed_radix_log_asymptotic_succeeds`) |
-| C6 | Concrete non-vacuity instantiations (`F(i)(N) = i+1`, Cantor `M=3, λ=2`, `d=1` asymmetry `1/8 < 1/4`) | Lean 4.35.0 Kernel (6 kernels) | `AdversarialTests.lean` (9 tests) |
+| C1 | A nonnegative target represents itself. A strictly positive target admits an equivalent differing at every input. | Lean 4.35.0 | `Solution.lean` (`proof_naive_existential_spec_vacuous`) |
+| C2 | Length-`M` finite lookup tables defeat prefix benchmarks while preserving a nonnegative fallback’s asymptotics | Lean 4.35.0 | `Solution.lean` (`proof_finite_table_lookup_exploit`) |
+| C3 | Constructive `allExprsLe` completeness, universal bounded-syntax pigeonhole anti-exploit theorem, & classical AST sizes (`1, 5, 11, 23 <= 25`) | Lean 4.35.0 + Exact Python Oracle | `Solution.lean` (`proof_allExprsLe_complete`, `proof_bounded_syntax_defeats_infinite_family`, `proof_classical_asymptotics_tiny_size`) |
+| C4 | Free-base Behrend exact resonance (`0`) and half-integer antiresonance (`α/(4(d+1))`, attained at `m = d+1`) | Lean 4.35.0 + 14,400 exact Python checks | `Solution.lean` (`proof_discrete_dim_resonance_exact_zero`, `proof_discrete_dim_antiresonance_exact_quarter_inv`) |
+| C5 | Fixed-radix `M`-ary literal `~` impossibility against all positive smooth-adjacent `g` + eventual relative floor-log bound | Lean 4.35.0 + 225 exact Python checks | `Solution.lean` (`proof_fixed_radix_literal_asymptotic_impossible`, `proof_fixed_radix_log_asymptotic_succeeds`) |
+| C6 | Concrete non-vacuity instantiations (`F(i)(N) = i+1`, Cantor `M=3, λ=2`, `d=1` asymmetry `1/8 < 1/4`) | Lean 4.35.0 | `AdversarialTests.lean` (9 tests) |
 
 
----
+The five topics C1 through C5 cover nine named solution declarations. C6 covers nine additional examples. The [replay guide](REPLICATION.md) distinguishes the Lean checks, the historical external audit and finite Python tests.
+
 ## FILE: LIMITATIONS.md
 
 # LIMITATIONS.md — Honest Verification Boundaries & Disclosures
 
 1. **Erdős Problem #142 remains OPEN.** These theorems characterize formal specification gaming and the exact oscillation dichotomy of free-base Behrend vs. fixed-radix constructive regimes; whether the true extremal function $r_3(N)$ exhibits $O(1)$ multiplicative oscillation remains open.
 2. **Preprint status.** The accompanying AMS-LaTeX white paper is an independent preprint and has not undergone journal peer review.
-3. **Grammar extensibility.** `ExpLogExpr` captures elementary arithmetic, `log`, `exp`, and `sqrt`; extending the grammar to additional closed-form primitives (e.g. `pow`, `Gamma`) preserves finite cardinality and the pigeonhole anti-exploit theorem unchanged.
-4. **AI-assistance disclosure.** AI tools assisted with Lean 4 formalization, exact-rational verification scripts, and LaTeX typesetting under Alexander Stephen Donahue's supervision; all theorems are independently verified across six Lean 4.35.0 kernels and zero-float rational arithmetic.
+3. **Grammar scope.** The Lean result uses the displayed expression grammar. An extension would need its own enumeration and bounded-size finiteness argument.
+4. **AI-assistance disclosure.** AI tools assisted with Lean 4 formalization, exact-rational verification scripts, and LaTeX typesetting under Alexander Stephen Donahue's supervision. The external checker receipt describes the tested revision. The Python verifier covers finite samples.
 
-
----
 ## FILE: REPLICATION.md
 
-# REPLICATION.md — Deterministic Verification Instructions
+# Reproduce the published checks
 
-## Step-by-Step Verification
-1. **Build zero-Mathlib Lean 4 formalization:**
-   ```powershell
-   lake build
-   ```
-2. **Run full 6-kernel audit + 2 live negative tamper tests:**
-   ```powershell
-   python ..\run_six_kernels_titan.py .
-   ```
-3. **Run independent zero-float exact-rational verifier (<0.1s):**
-   ```powershell
-   python verify_gameproof_oscillation.py
-   ```
-4. **Rebuild white paper PDF:**
-   ```powershell
-   tectonic paper\GameProofSpec_Oscillation_Erdos142.tex
-   ```
+Run from the root of a clean checkout with Git, the pinned Lean 4.35.0 toolchain and Python 3. Use `python3` in place of `python` when needed. Record the revision before interpreting any output.
 
+~~~sh
+git rev-parse HEAD
+lake build
+lake env lean -DwarningAsError=true VerifyAxioms.lean
+~~~
 
----
+Expect nine `Solution` reports and nine `AdversarialTests` reports. Inspect the lists for any dependency outside `propext`, `Classical.choice` and `Quot.sound`. Treat an unexpected name, missing report or additional axiom as an audit failure. The CI command treats warnings as errors but does not parse the axiom lists.
+
+## Exact arithmetic
+
+Use a disposable copy of the verifier. It writes `exact_rational_verification_receipt.json` beside itself and includes elapsed time. Running it in the checkout replaces a tracked receipt. Copy `verify_gameproof_oscillation.py` alone into an empty directory, change to that directory and run
+
+~~~sh
+python -I -B verify_gameproof_oscillation.py
+~~~
+
+Compare the JSON with the [published receipt](exact_rational_verification_receipt.json), excluding `elapsed_s`. The checks include 14,400 free-base cases and 225 fixed-radix jumps. The finite sample does not certify the infinite assertions.
+
+## Separate checks
+
+- [Palomar preflight](.github/workflows/palomar-preflight.yml) uses the pinned external workflow and [nine target names](comparator.json). The isolated challenge deliberately leaves their proofs open. The corresponding proofs are in [PalomarSolution.lean](PalomarSolution.lean).
+- The [six-mode receipt](six_kernel_receipt.txt) records a historical audit including export checkers and two negative controls. Its orchestration helper `run_six_kernels_titan.py` and export binaries are external prerequisites. A checkout alone cannot repeat that full audit. The receipt records one nanoda pretty-printer error and zero typechecking errors.
+- To rebuild the manuscript, copy the [paper directory](paper/) to a separate location and run `tectonic GameProofSpec_Oscillation_Erdos142.tex` there. Generated PDF metadata can vary.
+- The [checksum list](CHECKSUMS.sha256) covers the other 49 tracked files. From a pristine checkout with GNU coreutils, run `sha256sum --check --strict CHECKSUMS.sha256` before generating any local outputs.
+
 ## FILE: formalization.yaml
 
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json

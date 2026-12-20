@@ -7,7 +7,7 @@ Canonical instructions for AI coding agents working in `03_Erdos142_GameProof_Sp
 2. **Zero forbidden constructs**: never introduce `sorry`, `admit`, custom `axiom`,
    `native_decide`, `decide +native`, `bv_decide`, `partial`, `unsafe`,
    `implemented_by`, or `extern`.
-3. **Six-kernel verification mandatory** after any `.lean` edit:
+3. **Six-kernel verification mandatory** after any `.lean` edit. The following historical command requires the separately supplied parent-directory helper and external checker binaries. For checkout-local checks see [REPLICATION.md](REPLICATION.md).
    ```powershell
    python ..\run_six_kernels_titan.py .
    ```
