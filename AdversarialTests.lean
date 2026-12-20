@@ -10,7 +10,7 @@ Affiliation: Independent Researcher, Spokane, Washington
 License: Apache-2.0
 Toolchain: leanprover/lean4:v4.35.0 (ZERO Mathlib)
 
-Confirms that EVERY theorem in `Solution` is non-vacuous and matches exact concrete instances:
+Nine examples illustrate selected statements from `Solution`.
   1. Concrete radix boundary jump: `floorLog 3 26 = 2`, `floorLog 3 27 = 3`,
      `fixedRadixCount 3 2 27 = 2 * fixedRadixCount 3 2 26`.
   2. Concrete smooth-adjacent impossibility: constant function `g(N) = 1` is strictly positive
@@ -18,7 +18,7 @@ Confirms that EVERY theorem in `Solution` is non-vacuous and matches exact concr
      `¬ AsymptoticEq (fixedRadixCount 3 2) (fun _ => 1)` directly via Theorem 8!
   3. Concrete half-integer antiresonance asymmetry (`α = 1, β = 1, d = 1, x = 9/4`):
      `m = 2` gives exact excess `1/8`, strictly beating `m = 1` (`1/4`) and `m = 3` (`3/4`)!
-  4. Concrete `allExprsLe 1` membership & size bounds (`exprLinear, exprRoth, exprBehrend, exprKelleyMeka`).
+  4. The variable and constant zero belong to `allExprsLe 1`. The Kelley–Meka expression has size 23.
   5. Concrete pairwise-asymptotically-distinct infinite family `F i N := R.ofRat (i + 1)`
      showing non-vacuous instantiation of `bounded_syntax_defeats_infinite_family`!
 -/

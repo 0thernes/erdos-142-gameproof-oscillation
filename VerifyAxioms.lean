@@ -6,8 +6,8 @@ public import AdversarialTests
 /-!
 # Strict Axiom Audit — Game-Proof Specification Theory & Oscillation Dichotomy
 
-All 9 Palomar solution theorems and 8 adversarial/non-vacuity tests must depend ONLY
-on the 3 standard Lean 4 axioms: `[propext, Classical.choice, Quot.sound]`.
+The nine Solution proofs and nine AdversarialTests examples may use only the
+following standard Lean axioms `[propext, Classical.choice, Quot.sound]`.
 -/
 
 #print axioms Solution.proof_naive_existential_spec_vacuous

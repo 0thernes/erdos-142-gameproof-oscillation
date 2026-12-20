@@ -17,7 +17,7 @@ The [claim ledger](CLAIMS.md) maps five topics to the nine [formal statements](C
 
 - [VerifyAxioms.lean](VerifyAxioms.lean) prints dependencies for nine solution declarations and nine [adversarial examples](AdversarialTests.lean). The 18 reports cover those names. The CI command prints the reports without automatically enforcing an axiom allowlist.
 - [PalomarChallenge.lean](PalomarChallenge.lean) contains nine intentional `by sorry` placeholders for the [comparator](comparator.json). The [Palomar solution](PalomarSolution.lean) contains none. The challenge is outside the [default build targets](lakefile.toml).
-- The [historical audit](six_kernel_receipt.txt) records an eight-file scan, six checking modes and two tamper tests. The repository now tracks ten Lean files. The nanoda run reports 4,644 declarations, no typechecking errors and one pretty-printer error while printing axioms. Its export counts are separate from the nine mathematical statements.
+- The [historical audit](six_kernel_receipt.txt) records an eight-file scan, six checking modes and two tamper tests. The repository now tracks ten Lean files. The nanoda run reports 4,644 declarations, no typechecking errors and one pretty-printer error while printing axioms. The paper’s eight-module count describes the earlier audit. Its reference to zero errors applies to typechecking. The [replay notes](REPLICATION.md) distinguish the historical 12 export targets from the later run with 18.
 - The [Python verifier](verify_gameproof_oscillation.py) checks finite instances. See the [paper](paper/GameProofSpec_Oscillation_Erdos142.pdf), [source](paper/GameProofSpec_Oscillation_Erdos142.tex) and [limitations](LIMITATIONS.md).
 
 ## Quickstart
@@ -35,4 +35,5 @@ lake env lean -DwarningAsError=true VerifyAxioms.lean
 - **Zenodo DOI (`v1.0.0`):** [`10.5281/zenodo.25240338`](https://doi.org/10.5281/zenodo.25240338) (Concept DOI: [`10.5281/zenodo.25240337`](https://doi.org/10.5281/zenodo.25240337))
 
 - **GitHub Release (`v1.0.0`):** [`releases/tag/v1.0.0`](https://github.com/0thernes/erdos-142-gameproof-oscillation/releases/tag/v1.0.0)
+- [GitHub v1.0.1](https://github.com/0thernes/erdos-142-gameproof-oscillation/releases/tag/v1.0.1) is the 15 December 2026 maintenance release at [`e1be4eaf01`](https://github.com/0thernes/erdos-142-gameproof-oscillation/commit/e1be4eaf011388dab4167648af1ada0baea2b039). The formalization and archived paper retain version `1.0.0`. The [changelog](CHANGELOG.md) tracks subsequent corrections on `main`.
 - [Main verification](https://github.com/0thernes/erdos-142-gameproof-oscillation/actions/workflows/ci.yml) · [Palomar preflight](https://github.com/0thernes/erdos-142-gameproof-oscillation/actions/workflows/palomar-preflight.yml)

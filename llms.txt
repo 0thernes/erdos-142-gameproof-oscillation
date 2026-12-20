@@ -10,6 +10,8 @@
 - Toolchain: leanprover/lean4:v4.35.0 (zero Mathlib)
 - Verification covers nine solution declarations and nine adversarial examples. The Palomar challenge includes nine intentional placeholders. The historical external checker receipt and finite Python tests have distinct scopes.
 
+- The formalization retains version 1.0.0. GitHub maintenance release v1.0.1 is at https://github.com/0thernes/erdos-142-gameproof-oscillation/releases/tag/v1.0.1
+
 ## Key Files
 - `README.md`: Overview and quickstart
 - `CLAIMS.md`: Structured claim-to-evidence ledger

@@ -10,6 +10,8 @@
 - Toolchain: leanprover/lean4:v4.35.0 (zero Mathlib)
 - Verification covers nine solution declarations and nine adversarial examples. The Palomar challenge includes nine intentional placeholders. The historical external checker receipt and finite Python tests have distinct scopes.
 
+- The formalization retains version 1.0.0. GitHub maintenance release v1.0.1 is at https://github.com/0thernes/erdos-142-gameproof-oscillation/releases/tag/v1.0.1
+
 ## Key Files
 - `README.md`: Overview and quickstart
 - `CLAIMS.md`: Structured claim-to-evidence ledger
@@ -42,7 +44,7 @@ The [claim ledger](CLAIMS.md) maps five topics to the nine [formal statements](C
 
 - [VerifyAxioms.lean](VerifyAxioms.lean) prints dependencies for nine solution declarations and nine [adversarial examples](AdversarialTests.lean). The 18 reports cover those names. The CI command prints the reports without automatically enforcing an axiom allowlist.
 - [PalomarChallenge.lean](PalomarChallenge.lean) contains nine intentional `by sorry` placeholders for the [comparator](comparator.json). The [Palomar solution](PalomarSolution.lean) contains none. The challenge is outside the [default build targets](lakefile.toml).
-- The [historical audit](six_kernel_receipt.txt) records an eight-file scan, six checking modes and two tamper tests. The repository now tracks ten Lean files. The nanoda run reports 4,644 declarations, no typechecking errors and one pretty-printer error while printing axioms. Its export counts are separate from the nine mathematical statements.
+- The [historical audit](six_kernel_receipt.txt) records an eight-file scan, six checking modes and two tamper tests. The repository now tracks ten Lean files. The nanoda run reports 4,644 declarations, no typechecking errors and one pretty-printer error while printing axioms. The paper’s eight-module count describes the earlier audit. Its reference to zero errors applies to typechecking. The [replay notes](REPLICATION.md) distinguish the historical 12 export targets from the later run with 18.
 - The [Python verifier](verify_gameproof_oscillation.py) checks finite instances. See the [paper](paper/GameProofSpec_Oscillation_Erdos142.pdf), [source](paper/GameProofSpec_Oscillation_Erdos142.tex) and [limitations](LIMITATIONS.md).
 
 ## Quickstart
@@ -60,6 +62,7 @@ lake env lean -DwarningAsError=true VerifyAxioms.lean
 - **Zenodo DOI (`v1.0.0`):** [`10.5281/zenodo.25240338`](https://doi.org/10.5281/zenodo.25240338) (Concept DOI: [`10.5281/zenodo.25240337`](https://doi.org/10.5281/zenodo.25240337))
 
 - **GitHub Release (`v1.0.0`):** [`releases/tag/v1.0.0`](https://github.com/0thernes/erdos-142-gameproof-oscillation/releases/tag/v1.0.0)
+- [GitHub v1.0.1](https://github.com/0thernes/erdos-142-gameproof-oscillation/releases/tag/v1.0.1) is the 15 December 2026 maintenance release at [`e1be4eaf01`](https://github.com/0thernes/erdos-142-gameproof-oscillation/commit/e1be4eaf011388dab4167648af1ada0baea2b039). The formalization and archived paper retain version `1.0.0`. The [changelog](CHANGELOG.md) tracks subsequent corrections on `main`.
 - [Main verification](https://github.com/0thernes/erdos-142-gameproof-oscillation/actions/workflows/ci.yml) · [Palomar preflight](https://github.com/0thernes/erdos-142-gameproof-oscillation/actions/workflows/palomar-preflight.yml)
 
 ## FILE: CLAIMS.md
@@ -117,6 +120,14 @@ Compare the JSON with the [published receipt](exact_rational_verification_receip
 - The [six-mode receipt](six_kernel_receipt.txt) records a historical audit including export checkers and two negative controls. Its orchestration helper `run_six_kernels_titan.py` and export binaries are external prerequisites. A checkout alone cannot repeat that full audit. The receipt records one nanoda pretty-printer error and zero typechecking errors.
 - To rebuild the manuscript, copy the [paper directory](paper/) to a separate location and run `tectonic GameProofSpec_Oscillation_Erdos142.tex` there. Generated PDF metadata can vary.
 - The [checksum list](CHECKSUMS.sha256) covers the other 49 tracked files. From a pristine checkout with GNU coreutils, run `sha256sum --check --strict CHECKSUMS.sha256` before generating any local outputs.
+
+## Audit of 20 December 2026
+
+The [historical receipt](six_kernel_receipt.txt) records 18 axiom reports and an export of 12 targets. The archived paper describes that eight-file scan. Its reference to zero errors concerns typechecking. The printer diagnostic remains visible in the receipt.
+
+The later local replay used all 18 names printed by `VerifyAxioms.lean`. To reproduce that selection with the external helper, use a separate disposable checkout. Check the original tree first. Verify that `PalomarChallenge.lean` has exactly nine intentional placeholders and check the nine matching declarations in `PalomarSolution.lean` separately. The legacy helper rejects all placeholders and expects different configuration keys. In the disposable copy only, omit `PalomarChallenge.lean` and add two keys to `comparator.json`. Set `toolchain` to the trimmed contents of `lean-toolchain` and `theorems` to the array of the 18 names following `#print axioms` in file order. Keep all nine remaining Lean files unchanged. Run `python ../run_six_kernels_titan.py .` with the external binaries available. The helper used here had SHA-256 `f78dd77cf8c27d6d01c43a65729203c9b816fc0b1bccc32b68c741c0a6a3f770`.
+
+Both `leanchecker` modes accepted `Challenge`, `Solution` and `AdversarialTests`. For the 18-target export, `con-leche` and `con-ron` each accepted 4,304 declarations. Nanoda checked 4,653 declarations with zero typechecking errors and one pretty-printer error (`Unable to print axioms`). Both negative controls were rejected. The nine Palomar declarations passed separate axiom checks and are outside that export. The declaration counts include dependencies. The number of mathematical statements remains nine.
 
 ## FILE: formalization.yaml
 
